@@ -16,14 +16,15 @@ export function WhyWeExist() {
             </h2>
             <p className="mt-5 text-left text-body-lg text-gray-600">
               Every year, qualified international professionals move to
-              Finland — bringing valuable skills, education, and experience.
+              Finland, bringing valuable skills, education, and experience.
               Yet many face unemployment or underemployment, stuck in roles
-              far below their qualifications simply because the path to
-              recognition and opportunity isn&apos;t clear.
+              far below their qualifications because the path to credential
+              recognition and local networks isn&apos;t clear.
             </p>
             <p className="mt-4 text-left text-body-lg text-gray-600">
-              InterProFinland exists to close that gap: connecting talent
-              with opportunity, and guidance with real, lived experience.
+              InterProFinland exists to bridge that gap: connecting newcomers
+              with practical guidance, a supportive peer community, and real,
+              lived experience.
             </p>
           </RevealOnScroll>
         </div>

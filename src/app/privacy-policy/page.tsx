@@ -7,113 +7,90 @@ export const metadata: Metadata = {
   description: `Privacy Policy for ${SITE.fullName}.`,
 };
 
+const LAST_UPDATED = "September 2026";
+
+const sections: {
+  title: string;
+  paragraphs?: string[];
+  items?: string[];
+}[] = [
+  {
+    title: "1. Data Controller",
+    paragraphs: [
+      `${SITE.fullName} ("InterProFinland", "we", "us") is a registered association (ry) in Finland (business ID / Y-tunnus: ${CONTACT.businessId}) and the controller of personal data processed through this website. Postal address: ${CONTACT.address}. Contact: ${CONTACT.email}.`,
+    ],
+  },
+  {
+    title: "2. Data We Collect and Why",
+    items: [
+      "Contact form: your name, email address and message — to reply to your enquiry (legal basis: your consent, GDPR Art. 6(1)(a)). We keep it for as long as needed to handle the enquiry, normally no longer than 12 months.",
+      "Newsletter: your email address — to send you our newsletter (legal basis: your consent). We keep it until you unsubscribe or withdraw consent.",
+      "Membership and mentor applications: the details you submit through our application forms — to process your application and administer membership or mentoring (legal basis: contract / steps prior to entering a membership, and our legitimate interest in running the association). Membership records are kept while you are a member and for a limited period afterwards as required by law.",
+      "Cookie choice: a record of your cookie preference stored in your browser (strictly necessary; no personal data is sent to us).",
+    ],
+  },
+  {
+    title: "3. Cookies and Similar Technologies",
+    paragraphs: [
+      "This website uses only strictly necessary browser storage unless you opt in to more via the cookie banner. You can change your choice at any time using \"Cookie Settings\" in the footer. See our Cookie Policy for details.",
+    ],
+  },
+  {
+    title: "4. Recipients and Processors",
+    paragraphs: [
+      "We do not sell your personal data. We share it only with service providers that process it on our behalf: Web3Forms (delivery of contact form and newsletter sign-up messages to our inbox), JotForm (membership and mentor application forms), and our website hosting provider. These providers may process data outside the EU/EEA; where they do, they rely on safeguards such as the EU Standard Contractual Clauses. Please review their own privacy policies for details.",
+    ],
+  },
+  {
+    title: "5. Your Rights",
+    paragraphs: [
+      `Under the GDPR you have the right to access your data, have it corrected or erased, restrict or object to its processing, receive it in a portable format, and withdraw consent at any time (withdrawal does not affect processing done before). To exercise these rights, email ${CONTACT.email}. You also have the right to lodge a complaint with the Finnish Data Protection Ombudsman (tietosuoja.fi).`,
+    ],
+  },
+  {
+    title: "6. Security",
+    paragraphs: [
+      "We take reasonable technical and organisational measures to protect personal data against unauthorised access, loss or misuse, and limit access to the volunteers and staff who need it.",
+    ],
+  },
+  {
+    title: "7. Changes to This Policy",
+    paragraphs: [
+      "We may update this policy from time to time. The date of the latest revision is shown at the top of this page.",
+    ],
+  },
+];
+
 export default function PrivacyPolicyPage() {
   return (
     <>
       <PageHero title="Privacy Policy" />
       <section className="section-y bg-white">
         <div className="container-page max-w-3xl">
-          <p className="text-sm italic text-gray-400">
-            This is a template policy prepared for launch. It should be
-            reviewed by the association&apos;s legal counsel before
-            publishing to ensure full compliance with the EU GDPR and Finnish
-            data protection law.
-          </p>
-
-          <p className="mt-6 text-body text-gray-600">
-            Last updated: January 2026
+          <p className="mt-2 text-body text-gray-600">
+            Last updated: {LAST_UPDATED}
           </p>
 
           <div className="mt-8 space-y-8">
-            <div>
-              <h2 className="text-h3-lg font-semibold text-ink">
-                1. Who We Are
-              </h2>
-              <p className="mt-3 text-body-lg text-gray-600">
-                {SITE.fullName} (&quot;InterProFinland&quot;, &quot;we&quot;,
-                &quot;us&quot;) is a registered association (ry) based in
-                Pori, Finland. This policy explains how we collect, use, and
-                protect personal data when you interact with our website,
-                programs, and community.
-              </p>
-            </div>
-
-            <div>
-              <h2 className="text-h3-lg font-semibold text-ink">
-                2. Data We Collect
-              </h2>
-              <p className="mt-3 text-body-lg text-gray-600">
-                We may collect information you provide directly, such as your
-                name, email address, and message content when you fill out a
-                contact form, apply for membership or mentorship, or subscribe
-                to our newsletter. We also collect limited technical data
-                (such as browser type and pages visited) via cookies — see
-                our{" "}
-                <a href="/cookie-policy" className="focus-ring text-secondary underline underline-offset-2">
-                  Cookie Policy
-                </a>{" "}
-                for details.
-              </p>
-            </div>
-
-            <div>
-              <h2 className="text-h3-lg font-semibold text-ink">
-                3. How We Use Your Data
-              </h2>
-              <ul className="mt-3 list-disc space-y-2 pl-5 text-body-lg text-gray-600">
-                <li>To respond to inquiries and process applications</li>
-                <li>To administer membership, mentoring, and program participation</li>
-                <li>To send newsletters and community updates you&apos;ve opted into</li>
-                <li>To improve our website and services</li>
-              </ul>
-            </div>
-
-            <div>
-              <h2 className="text-h3-lg font-semibold text-ink">
-                4. Third-Party Services
-              </h2>
-              <p className="mt-3 text-body-lg text-gray-600">
-                Our contact and membership forms are processed via
-                third-party form services (such as Formspree, Web3Forms, or
-                JotForm). Please review their respective privacy policies for
-                how they handle submitted data.
-              </p>
-            </div>
-
-            <div>
-              <h2 className="text-h3-lg font-semibold text-ink">
-                5. Your Rights
-              </h2>
-              <p className="mt-3 text-body-lg text-gray-600">
-                Under the GDPR, you have the right to access, correct, or
-                request deletion of your personal data, and to object to or
-                restrict certain processing. To exercise these rights,
-                contact us at{" "}
-                <a
-                  href={`mailto:${CONTACT.email}`}
-                  className="focus-ring text-secondary underline underline-offset-2"
-                >
-                  {CONTACT.email}
-                </a>
-                .
-              </p>
-            </div>
-
-            <div>
-              <h2 className="text-h3-lg font-semibold text-ink">
-                6. Contact
-              </h2>
-              <p className="mt-3 text-body-lg text-gray-600">
-                Questions about this policy can be directed to{" "}
-                <a
-                  href={`mailto:${CONTACT.email}`}
-                  className="focus-ring text-secondary underline underline-offset-2"
-                >
-                  {CONTACT.email}
-                </a>{" "}
-                or {CONTACT.address}.
-              </p>
-            </div>
+            {sections.map((section) => (
+              <div key={section.title}>
+                <h2 className="text-h3-lg font-semibold text-ink">
+                  {section.title}
+                </h2>
+                {section.paragraphs?.map((text) => (
+                  <p key={text} className="mt-3 text-body-lg text-gray-600">
+                    {text}
+                  </p>
+                ))}
+                {section.items && (
+                  <ul className="mt-3 list-disc space-y-2 pl-5 text-body-lg text-gray-600">
+                    {section.items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            ))}
           </div>
         </div>
       </section>

@@ -8,18 +8,17 @@ import {
   CONTACT,
   SITE,
 } from "@/lib/constants";
+import { CookieSettingsButton } from "@/components/shared/CookieConsent";
 import {
   FacebookIcon,
   InstagramIcon,
   LinkedinIcon,
-  WhatsappIcon,
 } from "@/components/icons/SocialIcons";
 
 const socialLinks = [
   { label: "Facebook", href: EXTERNAL_LINKS.facebookPage, Icon: FacebookIcon },
   { label: "Instagram", href: EXTERNAL_LINKS.instagram, Icon: InstagramIcon },
   { label: "LinkedIn", href: EXTERNAL_LINKS.linkedin, Icon: LinkedinIcon },
-  { label: "WhatsApp", href: EXTERNAL_LINKS.whatsapp, Icon: WhatsappIcon },
 ];
 
 export function Footer() {
@@ -96,7 +95,13 @@ export function Footer() {
           </div>
           <div className="mt-5 flex items-start gap-2 text-sm text-white/80">
             <MapPin className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-            <span>{CONTACT.address}</span>
+            <address className="not-italic">
+              {CONTACT.mailAddress.map((line) => (
+                <span key={line} className="block">
+                  {line}
+                </span>
+              ))}
+            </address>
           </div>
         </div>
       </div>
@@ -104,8 +109,8 @@ export function Footer() {
       <div className="border-t border-white/10">
         <div className="container-page flex flex-col items-center justify-between gap-3 py-6 text-xs text-white/60 sm:flex-row">
           <p>
-            &copy; {new Date().getFullYear()} {SITE.fullName}. All rights
-            reserved.
+            &copy; {new Date().getFullYear()} {SITE.fullName} (Y-tunnus{" "}
+            {CONTACT.businessId}). All rights reserved.
           </p>
           <div className="flex items-center gap-5">
             <Link href="/privacy-policy" className="focus-ring hover:text-secondary">
@@ -114,6 +119,7 @@ export function Footer() {
             <Link href="/cookie-policy" className="focus-ring hover:text-secondary">
               Cookie Policy
             </Link>
+            <CookieSettingsButton className="focus-ring hover:text-secondary" />
           </div>
         </div>
       </div>

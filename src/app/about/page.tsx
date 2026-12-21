@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { Target, Eye, ArrowUpRight } from "lucide-react";
 import { PageHero } from "@/components/layout/PageHero";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -7,8 +6,12 @@ import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { values } from "@/lib/data/values";
-import { team, chairperson, founder } from "@/lib/data/team";
+import { team, founder, chapterCoordinators } from "@/lib/data/team";
+import { TeamAvatar } from "@/components/ui/TeamAvatar";
 import { LinkedinIcon } from "@/components/icons/SocialIcons";
+import { regulatedProfessions } from "@/lib/data/regulated-professions";
+import { challengeAreas, howWeHelp, whatWeDoNotDo } from "@/lib/data/challenges";
+import { HelpCircle, ShieldOff } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -58,6 +61,71 @@ export default function AboutPage() {
             >
               Read more at oliviakumpula.com <ArrowUpRight className="h-4 w-4" />
             </a>
+          </RevealOnScroll>
+        </div>
+      </section>
+
+      {/* Who We Serve */}
+      <section className="section-y bg-white">
+        <div className="container-page mx-auto max-w-3xl text-center">
+          <RevealOnScroll>
+            <SectionHeading
+              eyebrow="Our Community"
+              title="Who Is InterProFinland For?"
+            />
+            <p className="mt-5 text-left text-body-lg text-gray-600">
+              InterProFinland is for all international professionals living
+              in Finland, especially those whose professions are regulated
+              in Finland. The professionals we support aim to:
+            </p>
+            <ol className="mt-4 list-decimal space-y-1 pl-5 text-left text-body-lg text-gray-600">
+              <li>access information and get support about the recognition of their foreign degrees,</li>
+              <li>develop their professional networks, and</li>
+              <li>build careers matching their expertise in Finland.</li>
+            </ol>
+          </RevealOnScroll>
+
+          <RevealOnScroll delay={0.1} className="mt-12 text-left">
+            <h3 className="text-h3 font-semibold text-ink">
+              Main regulated professions in Finland
+            </h3>
+            <div className="mt-6 overflow-x-auto rounded-card border border-gray-100">
+              <table className="w-full min-w-[480px] text-left text-body text-gray-600">
+                <thead>
+                  <tr className="border-b border-gray-100 bg-gray-50">
+                    <th className="px-5 py-3 font-semibold text-ink">
+                      Sector
+                    </th>
+                    <th className="px-5 py-3 font-semibold text-ink">
+                      Examples
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {regulatedProfessions.map((row) => (
+                    <tr key={row.sector} className="border-b border-gray-100 last:border-0">
+                      <td className="px-5 py-3 font-medium text-ink">
+                        {row.sector}
+                      </td>
+                      <td className="px-5 py-3">{row.examples}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-4 text-sm text-gray-500">
+              For a full list of the regulated professions in Finland and
+              their competent authorities, visit the website of the{" "}
+              <a
+                href="https://www.oph.fi/en"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="focus-ring font-medium text-secondary underline underline-offset-2 hover:text-primary"
+              >
+                Finnish National Agency for Education (OPH)
+              </a>
+              .
+            </p>
           </RevealOnScroll>
         </div>
       </section>
@@ -127,14 +195,12 @@ export default function AboutPage() {
           <RevealOnScroll>
             <SectionHeading title="What We Do" />
             <p className="mt-5 text-body-lg text-gray-600">
-              Through a diverse range of programs and services, we assist
-              international professionals qualified for a profession abroad
-              to overcome obstacles hindering them from utilizing their
-              skills in Finland. We provide customised support as well as
-              mentorship and networking opportunities. We also offer
-              one-on-one guidance as they take huge career steps toward
-              transitioning into the Finnish workforce and advancing their
-              skillset to contribute to the society they now call home.
+              We support international professionals in Finland, particularly
+              those in regulated professions, in overcoming the practical
+              barriers to working in their field. Through curated resources,
+              workshops, networking, and one-to-one peer mentorship, we help
+              newcomers navigate qualifications recognition and build careers
+              that match their expertise.
             </p>
           </RevealOnScroll>
 
@@ -177,34 +243,93 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Meet our Chairperson */}
+      {/* Challenges & How We Help */}
       <section className="section-y bg-white">
         <div className="container-page">
-          <SectionHeading eyebrow="Leadership" title="Meet Our Chairperson" />
-          <RevealOnScroll delay={0.1} className="mx-auto mt-12 max-w-3xl">
-            <Card className="flex flex-col items-center gap-6 text-center sm:flex-row sm:text-left">
-              <div className="relative h-28 w-28 shrink-0 overflow-hidden rounded-full border-2 border-white">
-                <Image
-                  src={chairperson.photo}
-                  alt={chairperson.name}
-                  fill
-                  sizes="112px"
-                  className="object-cover"
-                />
-              </div>
-              <div>
-                <h3 className="text-h3-lg font-semibold text-ink">
-                  {chairperson.name}
-                </h3>
-                <p className="mt-1 text-sm font-semibold text-secondary">
-                  {chairperson.role}
-                </p>
-                <p className="mt-3 text-body-lg text-gray-600">
-                  {chairperson.bio}
-                </p>
-              </div>
-            </Card>
-          </RevealOnScroll>
+          <SectionHeading
+            eyebrow="The Barriers We See"
+            title="Challenges International Professionals Face"
+          />
+          <div className="mt-14 grid grid-cols-1 gap-6 lg:grid-cols-3">
+            {challengeAreas.map((area, i) => (
+              <RevealOnScroll key={area.aim} delay={i * 0.08}>
+                <Card hover={false} className="h-full">
+                  <p className="text-sm font-semibold text-secondary">
+                    {String(i + 1).padStart(2, "0")}
+                  </p>
+                  <h3 className="mt-3 text-h3 font-semibold text-ink">
+                    {area.aim}
+                  </h3>
+                  <ul className="mt-4 space-y-3">
+                    {area.challenges.map((c) => (
+                      <li key={c.label}>
+                        <p className="text-sm font-semibold text-ink">
+                          {c.label}
+                        </p>
+                        <p className="mt-0.5 text-sm text-gray-600">
+                          {c.description}
+                        </p>
+                      </li>
+                    ))}
+                  </ul>
+                </Card>
+              </RevealOnScroll>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* How We Help */}
+      <section className="section-y bg-gray-50">
+        <div className="container-page">
+          <SectionHeading
+            eyebrow="Our Approach"
+            title="How InterProFinland Helps"
+          />
+          <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2">
+            {howWeHelp.map((item, i) => (
+              <RevealOnScroll key={item.title} delay={i * 0.1}>
+                <Card className="h-full">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-btn bg-primary/10 text-primary">
+                    <HelpCircle className="h-6 w-6" strokeWidth={1.75} />
+                  </div>
+                  <h3 className="mt-5 text-h3-lg font-semibold text-ink">
+                    {item.title}
+                  </h3>
+                  <p className="mt-3 text-body-lg text-gray-600">
+                    {item.description}
+                  </p>
+                </Card>
+              </RevealOnScroll>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* What We Deliberately Do Not Do */}
+      <section className="section-y bg-white">
+        <div className="container-page">
+          <SectionHeading
+            eyebrow="Just As Important"
+            title="What We Deliberately Do Not Do"
+          />
+          <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2">
+            {whatWeDoNotDo.map((item, i) => (
+              <RevealOnScroll key={item.title} delay={i * 0.06}>
+                <Card hover={false} className="h-full">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-btn bg-accent-red/10 text-accent-red">
+                    <ShieldOff className="h-6 w-6" strokeWidth={1.75} />
+                  </div>
+                  <h3 className="mt-5 text-h3 font-semibold text-ink">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-body text-gray-600">
+                    {item.description}
+                  </p>
+                </Card>
+              </RevealOnScroll>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -213,20 +338,15 @@ export default function AboutPage() {
         <div className="container-page">
           <SectionHeading
             eyebrow="The People Behind It"
-            title="Meet the Team"
+            title="Meet Our Team"
             description="We are made up of an amazing team of staff, interns and volunteers, working either backstage or upfront to help bring the association's vision to light. You are welcome to join the team."
           />
-          <RevealOnScroll delay={0.05} className="mx-auto mt-14 max-w-3xl">
+          <p className="mx-auto mt-14 max-w-3xl text-sm font-semibold uppercase tracking-widest text-secondary">
+            Board Members
+          </p>
+          <RevealOnScroll delay={0.05} className="mx-auto mt-4 max-w-3xl">
             <Card className="flex flex-col items-center gap-6 text-center sm:flex-row sm:text-left">
-              <div className="relative h-28 w-28 shrink-0 overflow-hidden rounded-full border-2 border-white">
-                <Image
-                  src={founder.photo}
-                  alt={founder.name}
-                  fill
-                  sizes="112px"
-                  className="object-cover"
-                />
-              </div>
+              <TeamAvatar member={founder} className="h-28 w-28" sizes="112px" />
               <div className="flex-1">
                 <h3 className="text-h3-lg font-semibold text-ink">
                   {founder.name}
@@ -234,7 +354,6 @@ export default function AboutPage() {
                 <p className="mt-1 text-sm font-semibold text-secondary">
                   {founder.role}
                 </p>
-                <p className="mt-3 text-body-lg text-gray-600">{founder.bio}</p>
               </div>
               {founder.linkedin && (
                 <a
@@ -254,15 +373,7 @@ export default function AboutPage() {
             {team.map((member, i) => (
               <RevealOnScroll key={member.name} delay={0.1 + i * 0.05}>
                 <Card className="flex h-full flex-col items-center gap-5 text-center sm:flex-row sm:text-left">
-                  <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-full border-2 border-white">
-                    <Image
-                      src={member.photo}
-                      alt={member.name}
-                      fill
-                      sizes="96px"
-                      className="object-cover"
-                    />
-                  </div>
+                  <TeamAvatar member={member} className="h-24 w-24" sizes="96px" />
                   <div className="flex-1">
                     <h3 className="text-h3 font-semibold text-ink">
                       {member.name}
@@ -270,7 +381,6 @@ export default function AboutPage() {
                     <p className="mt-1 text-sm font-semibold text-secondary">
                       {member.role}
                     </p>
-                    <p className="mt-2 text-body text-gray-600">{member.bio}</p>
                     {member.linkedin && (
                       <a
                         href={member.linkedin}
@@ -287,6 +397,39 @@ export default function AboutPage() {
               </RevealOnScroll>
             ))}
           </div>
+
+          <p className="mx-auto mt-14 max-w-3xl text-sm font-semibold uppercase tracking-widest text-secondary">
+            Chapter Coordinators
+          </p>
+          <div className="mx-auto mt-4 grid max-w-3xl grid-cols-1 gap-6 lg:grid-cols-2">
+            {chapterCoordinators.map((member, i) => (
+              <RevealOnScroll key={member.name} delay={0.1 + i * 0.05}>
+                <Card className="flex h-full flex-col items-center gap-5 text-center sm:flex-row sm:text-left">
+                  <TeamAvatar member={member} className="h-24 w-24" sizes="96px" />
+                  <div className="flex-1">
+                    <h3 className="text-h3 font-semibold text-ink">
+                      {member.name}
+                    </h3>
+                    <p className="mt-1 text-sm font-semibold text-secondary">
+                      {member.role}
+                    </p>
+                    {member.linkedin && (
+                      <a
+                        href={member.linkedin}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${member.name} on LinkedIn`}
+                        className="focus-ring mt-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 text-primary transition-colors hover:bg-primary hover:text-white"
+                      >
+                        <LinkedinIcon className="h-4 w-4" />
+                      </a>
+                    )}
+                  </div>
+                </Card>
+              </RevealOnScroll>
+            ))}
+          </div>
+
           <div className="mt-14 text-center">
             <Button href="/get-involved" size="lg">
               Join the Team

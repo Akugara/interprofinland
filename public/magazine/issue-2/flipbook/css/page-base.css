@@ -1,0 +1,32 @@
+/* Page-level rules for the standalone viewer page.
+   Kept out of magazine.css so the div-embed bundle never touches the host page.
+   The embed bundle ships .heyzine-flipbook scoped equivalents in embed-base.css. */
+
+:root {
+    --primary-color: #3e545e;
+    --popup-color: #000000a3;
+}
+
+:fullscreen, ::backdrop {
+    background-color: rgba(255, 255, 255, 1);
+}
+
+html {
+    font-size: 17px;
+}
+
+body {
+    overflow:hidden;
+    /*background-color:#fcfcfc; allow transparent backgrounds*/
+    margin:0;
+    padding:0;
+        
+    line-height: 160%;
+    font-family: sans-serif;
+    font-weight: 300;        
+}
+
+button {
+    cursor: pointer;
+    -webkit-appearance: button;
+}

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
+import Link from "next/link";
 import { CheckCircle2, Send } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 
@@ -22,6 +23,9 @@ const schema = z.object({
     message: "Please select a subject",
   }),
   message: z.string().min(10, "Message must be at least 10 characters"),
+  consent: z.boolean().refine((v) => v === true, {
+    message: "Please confirm you agree to the processing of your data",
+  }),
 });
 
 type FormValues = z.infer<typeof schema>;
@@ -148,6 +152,30 @@ export function ContactForm() {
         />
         {errors.message && (
           <p className="mt-1.5 text-xs text-accent-red">{errors.message.message}</p>
+        )}
+      </div>
+
+      <div>
+        <label className="flex items-start gap-3 text-sm text-gray-600">
+          <input
+            type="checkbox"
+            className="focus-ring mt-0.5 h-5 w-5 shrink-0 accent-primary"
+            {...register("consent")}
+          />
+          <span>
+            I agree that InterProFinland may store and use my name, email and
+            message to reply to my enquiry, as described in the{" "}
+            <Link
+              href="/privacy-policy"
+              className="focus-ring text-secondary underline underline-offset-2"
+            >
+              Privacy Policy
+            </Link>
+            .
+          </span>
+        </label>
+        {errors.consent && (
+          <p className="mt-1.5 text-xs text-accent-red">{errors.consent.message}</p>
         )}
       </div>
 

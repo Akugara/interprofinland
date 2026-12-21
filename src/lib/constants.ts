@@ -65,16 +65,18 @@ export const EXTERNAL_LINKS = {
   instagram: "https://www.instagram.com/interprofinland/",
   linkedin:
     "https://www.linkedin.com/company/international-professional-finland-ry-interpro-finland",
-  whatsapp: "https://wa.me/358449367069",
 };
 
 export const CONTACT = {
   email: "info@interprofinland.fi",
   degreeEmail: "degree.amplify@interprofinland.fi",
-  whatsappDisplay: "+358 44 9367069",
-  address: "Otavankatu 5 A, 28100 Pori, Finland",
-  hours: "Mon–Fri 9:00–15:00 (Sat–Sun closed)",
-  visits: "By appointment only on Mondays and Wednesdays",
-  mapEmbedSrc:
-    "https://www.google.com/maps?q=Otavankatu+5+A,+28100+Pori,+Finland&output=embed",
+  // Postal address only — there is no public phone number or visiting office.
+  mailAddress: [
+    "C/O: International Professionals Finland ry",
+    "Otavankatu 5 A",
+    "28100 Pori",
+  ],
+  address:
+    "C/O: International Professionals Finland ry, Otavankatu 5 A, 28100 Pori",
+  businessId: "3218517-7",
 };

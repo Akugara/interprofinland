@@ -1,6 +1,7 @@
 import type { LucideIcon } from "lucide-react";
 import { UserCheck, Handshake, HeartHandshake, Building2, Users } from "lucide-react";
 import { EXTERNAL_LINKS } from "@/lib/constants";
+import { membershipBenefits } from "@/lib/data/benefits";
 
 export type GetInvolvedPathway = {
   icon: LucideIcon;
@@ -16,13 +17,7 @@ export const pathways: GetInvolvedPathway[] = [
     title: "Become a Member",
     description:
       "Open to individuals, organizations, and companies aligned with our mission of an inclusive Finnish workforce.",
-    benefits: [
-      "Qualifications Recognition Handbook",
-      "A personal mentor",
-      "Members-only webinars & workshops",
-      "Language lessons",
-      "Labour market insights",
-    ],
+    benefits: membershipBenefits.map((benefit) => benefit.title),
     cta: {
       label: "Apply for Membership",
       href: EXTERNAL_LINKS.membershipApplication,

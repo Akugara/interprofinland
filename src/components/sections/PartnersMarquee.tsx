@@ -39,17 +39,16 @@ export function PartnersMarquee() {
           <p className="text-sm font-medium uppercase tracking-widest text-gray-400">
             Also affiliated with
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-10">
+          <div className="flex flex-wrap items-center justify-center gap-x-12 gap-y-6">
             {networkMemberships.map((network) => (
-              <div key={network.name} className="relative h-14 w-36">
-                <Image
-                  src={network.logo}
-                  alt={network.name}
-                  fill
-                  sizes="144px"
-                  className="object-contain"
-                />
-              </div>
+              <Image
+                key={network.name}
+                src={network.logo}
+                alt={network.name}
+                width={network.width}
+                height={network.height}
+                className="h-12 w-auto object-contain"
+              />
             ))}
           </div>
         </div>

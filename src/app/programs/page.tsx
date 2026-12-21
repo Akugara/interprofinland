@@ -1,40 +1,91 @@
 import type { Metadata } from "next";
-import { BookOpen } from "lucide-react";
+import { BookOpen, Check, Download } from "lucide-react";
 import { PageHero } from "@/components/layout/PageHero";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
-import { ProgramCard } from "@/components/ui/ProgramCard";
+import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
-import { programDetails } from "@/lib/data/programs";
+import { membershipBenefitGroups } from "@/lib/data/benefits";
+import { pastProjects } from "@/lib/data/programs";
+import { EXTERNAL_LINKS } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "Programs & Services",
+  title: "Membership Benefits",
   description:
-    "Explore InterProFinland's programs: Degree AMPLIFY qualification recognition, One Mentor One mentorship, career guidance, Kielikaverit language club, and community projects.",
+    "Everything included in an InterProFinland membership: community, qualifications recognition support, career training, and the InterProfile directory.",
 };
 
 export default function ProgramsPage() {
   return (
     <>
-      <PageHero title="Our Programs & Services" />
+      <PageHero
+        title="Membership Benefits"
+        subtitle="Everything included when you join the InterProFinland community."
+      />
 
       <section className="section-y bg-white">
-        <div className="container-page grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {programDetails.map((program, i) => {
-            const { icon: Icon, ...programWithoutIcon } = program;
-            return (
-              <RevealOnScroll key={program.slug} delay={i * 0.05}>
-                <ProgramCard
-                  program={programWithoutIcon}
-                  icon={<Icon className="h-6 w-6" strokeWidth={1.75} />}
-                />
+        <div className="container-page space-y-14">
+          {membershipBenefitGroups.map((group, gi) => (
+            <RevealOnScroll key={group.category} delay={gi * 0.05}>
+              <h2 className="text-h3-lg font-semibold text-ink">
+                {group.category}
+              </h2>
+              <ul className="mt-6 grid grid-cols-1 gap-x-10 gap-y-6 md:grid-cols-2">
+                {group.benefits.map((benefit) => (
+                  <li key={benefit.title} className="flex gap-3">
+                    <Check
+                      className="mt-1 h-5 w-5 shrink-0 text-secondary"
+                      aria-hidden="true"
+                    />
+                    <div>
+                      <h3 className="font-semibold text-ink">
+                        {benefit.title}
+                      </h3>
+                      <p className="mt-1 text-body text-gray-600">
+                        {benefit.description}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </RevealOnScroll>
+          ))}
+          <div className="text-center">
+            <Button href={EXTERNAL_LINKS.membershipApplication} external size="lg">
+              Apply for Membership
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Past Projects */}
+      <section className="section-y border-t border-gray-100 bg-gray-50">
+        <div className="container-page">
+          <SectionHeading eyebrow="Our Track Record" title="Past Projects" />
+          <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2">
+            {pastProjects.map((project, i) => (
+              <RevealOnScroll key={project.slug} delay={i * 0.08}>
+                <Card hover={false} className="h-full">
+                  <p className="text-xs font-semibold uppercase tracking-widest text-secondary">
+                    {project.period}
+                  </p>
+                  <h3 className="mt-2 text-h3 font-semibold text-ink">
+                    {project.title}
+                  </h3>
+                  {project.description.map((paragraph) => (
+                    <p key={paragraph} className="mt-3 text-body text-gray-600">
+                      {paragraph}
+                    </p>
+                  ))}
+                </Card>
               </RevealOnScroll>
-            );
-          })}
+            ))}
+          </div>
         </div>
       </section>
 
       {/* Handbook CTA */}
-      <section className="relative overflow-hidden border-t border-gray-100 bg-gray-50 py-16 md:py-24">
+      <section className="relative overflow-hidden border-t border-gray-100 bg-white py-16 md:py-24">
         <div
           className="pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-secondary/[0.06] blur-3xl"
           aria-hidden="true"
@@ -48,12 +99,17 @@ export default function ProgramsPage() {
               The Qualifications Recognition in Finland Handbook
             </h2>
             <p className="text-body-lg text-gray-600">
-              A key member benefit — our practical, step-by-step handbook for
-              getting your qualifications recognized in Finland. Apply for
-              membership to receive your copy.
+              Our practical, step-by-step handbook for getting your
+              qualifications recognized in Finland — free for every
+              international professional, member or not.
             </p>
-            <Button href="/get-involved" size="lg">
-              Apply for Membership
+            <Button
+              href="/documents/qualifications-recognition-handbook.pdf"
+              external
+              size="lg"
+            >
+              <Download className="h-4 w-4" />
+              Download the Handbook
             </Button>
           </RevealOnScroll>
         </div>

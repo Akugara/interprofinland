@@ -43,7 +43,7 @@ export default function MagazinePage() {
                 <a
                   href={issue.href}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="noopener"
                   className="focus-ring mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-secondary hover:text-primary"
                 >
                   Read <ArrowUpRight className="h-4 w-4" />

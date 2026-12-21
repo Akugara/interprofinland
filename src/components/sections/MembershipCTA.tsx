@@ -4,10 +4,13 @@ import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 import { EXTERNAL_LINKS } from "@/lib/constants";
 
 const benefits = [
-  "Qualifications Recognition Handbook",
-  "A personal mentor",
-  "Members-only webinars & workshops",
-  "Labour market insights",
+  "Mentorship & professional guidance",
+  "Exclusive WhatsApp community",
+  "Resource Library",
+  "Finnish language support",
+  "Networking events",
+  "Expert workshops",
+  "Member discounts",
 ];
 
 export function MembershipCTA() {
