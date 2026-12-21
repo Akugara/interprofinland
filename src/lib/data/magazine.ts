@@ -16,20 +16,20 @@ export const magazineIssues: MagazineIssue[] = [
     title: "Welcome to Finland",
     publishDate: "July 2023",
     cover: "/images/magazine/issue-1-jul-2023.jpg",
-    href: "/magazine/issue-1/index.html",
+    href: "/magazine/issue-1/",
   },
   {
     issueNumber: "Issue 2",
     title: "Entrepreneurship: A Pathway for International Professionals in Finland",
     publishDate: "June 2024",
     cover: "/images/magazine/issue-2-jun-2024.jpg",
-    href: "/magazine/issue-2/index.html",
+    href: "/magazine/issue-2/",
   },
   {
     issueNumber: "Issue 3",
     title: "Immigrant Experiences, Cultural Adaptation, and the Nuanced Realities of Inclusion",
     publishDate: "March 2025",
     cover: "/images/magazine/issue-3-mar-2025.jpg",
-    href: "/magazine/issue-3/index.html",
+    href: "/magazine/issue-3/",
   },
 ];
