@@ -15,6 +15,14 @@ export const metadata: Metadata = {
     "Everything included in an InterProFinland membership: community, qualifications recognition support, career training, and the InterProfile directory.",
 };
 
+const handbookHighlights = [
+  "Comprehensive overview of Finland's qualification recognition system.",
+  "Clear, structured, step-by-step process for getting previous qualifications recognized in Finland.",
+  "Essential information explained clearly: key terminologies, competent authorities & regulated professions in Finland, and general requirements for recognition.",
+  "In-depth guidance on the recognition processes in key labour sectors: Teaching & Early Childhood Education and Care, and Healthcare and Social Welfare Professions.",
+  "Expert tips for a successful application.",
+];
+
 export default function ProgramsPage() {
   return (
     <>
@@ -66,9 +74,11 @@ export default function ProgramsPage() {
             {pastProjects.map((project, i) => (
               <RevealOnScroll key={project.slug} delay={i * 0.08}>
                 <Card hover={false} className="h-full">
-                  <p className="text-xs font-semibold uppercase tracking-widest text-secondary">
-                    {project.period}
-                  </p>
+                  {project.period && (
+                    <p className="text-xs font-semibold uppercase tracking-widest text-secondary">
+                      {project.period}
+                    </p>
+                  )}
                   <h3 className="mt-2 text-h3 font-semibold text-ink">
                     {project.title}
                   </h3>
@@ -103,6 +113,17 @@ export default function ProgramsPage() {
               qualifications recognized in Finland — free for every
               international professional, member or not.
             </p>
+            <ul className="w-full max-w-xl space-y-3 text-left">
+              {handbookHighlights.map((item) => (
+                <li key={item} className="flex items-start gap-3">
+                  <Check
+                    className="mt-0.5 h-5 w-5 shrink-0 text-secondary"
+                    strokeWidth={2.5}
+                  />
+                  <span className="text-body text-gray-700">{item}</span>
+                </li>
+              ))}
+            </ul>
             <Button
               href="/documents/qualifications-recognition-handbook.pdf"
               external
