@@ -5,31 +5,39 @@ export type ProgramOverview = {
   slug: string;
   icon: LucideIcon;
   title: string;
-  summary: string;
+  highlights: string[];
 };
 
 // "Programs built around your journey" — homepage preview (ProgramsOverview).
+// Highlights are each offer's own bullets from the client's brief, kept verbatim
+// (not re-summarized) so nothing gets lost in paraphrasing.
 export const programsOverview: ProgramOverview[] = [
   {
     slug: "online-networking-community",
     icon: Network,
     title: "Online Networking Community",
-    summary:
-      "Join general discussions, connect with other professionals, and learn how to become an official member. Join our broad online network across social media platforms to stay connected with international professionals across Finland and hear about upcoming events.",
+    highlights: [
+      "Stay connected with international professionals across Finland, join general discussions, connect with other professionals, and learn how to become an official member.",
+      "Join our broad online network across our social media platforms to stay connected with international professionals across Finland and hear about upcoming events.",
+    ],
   },
   {
     slug: "connect-and-thrive",
     icon: HeartHandshake,
     title: "Connect & Thrive: Your Hyvä Polku in Finland",
-    summary:
-      "Local meet-ups, after-work hangouts, language buddy (Kielikaverit) support, and in-person career workshops — plus our yearly Satakunta International People's Fair.",
+    highlights: [
+      "Join our local meet-ups, peer activities, after-work hangouts, and social participation, designed to promote connection, overall wellness, and togetherness. Easily find a friend, a career buddy, or perfect your Finnish skills through our language buddy (Kielikaverit) peer support, and most importantly, expand your network.",
+      "Interactive, in-person value-based workshops focused on professional development, Finnish job market insights, CV fine-tuning, and practical skills geared toward building a meaningful career path in Finland.",
+      "Our yearly event Satakunta International People's Fair (SIPF) brings internationals and locals together to celebrate community, inclusion, and employment. Join us for inspiring workshops, networking, cultural performances, and awards recognizing individuals and companies making a positive impact in the region. Come along!",
+    ],
   },
   {
     slug: "qualifications-recognition-webinars",
     icon: GraduationCap,
     title: "Qualifications Recognition Webinars",
-    summary:
-      "Webinars hosted with the Finnish National Agency for Education (OPH) and the Finnish Supervisory Agency (LVV), answering your questions on regulated professions and recognition of qualifications.",
+    highlights: [
+      "Welcome to our Qualifications Recognition webinars, hosted in collaboration with key recognition authorities such as the Finnish National Agency for Education (Opetushallitus, OPH) and the Finnish Supervisory Agency (Lupa- ja valvontavirasto, LVV) — get answers to your burning questions about regulated professions and recognition of previous qualifications.",
+    ],
   },
 ];
 

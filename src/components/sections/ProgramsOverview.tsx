@@ -26,9 +26,16 @@ export function ProgramsOverview() {
                   <h3 className="mt-5 text-h3 font-semibold text-ink">
                     {program.title}
                   </h3>
-                  <p className="mt-2 text-body text-gray-600">
-                    {program.summary}
-                  </p>
+                  <ul className="mt-2 space-y-2">
+                    {program.highlights.map((highlight) => (
+                      <li
+                        key={highlight}
+                        className="text-body text-gray-600"
+                      >
+                        {highlight}
+                      </li>
+                    ))}
+                  </ul>
                   <Link
                     href="/programs"
                     className="focus-ring mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-secondary hover:text-primary"

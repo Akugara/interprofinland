@@ -290,8 +290,19 @@ export default function AboutPage() {
             {howWeHelp.map((item, i) => (
               <RevealOnScroll key={item.title} delay={i * 0.1}>
                 <Card className="h-full">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-btn bg-primary/10 text-primary">
-                    <HelpCircle className="h-6 w-6" strokeWidth={1.75} />
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-btn bg-primary/10 text-primary">
+                      <HelpCircle className="h-6 w-6" strokeWidth={1.75} />
+                    </div>
+                    <span
+                      className={`shrink-0 rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wide ${
+                        item.access === "Free for everyone"
+                          ? "bg-accent-green/10 text-accent-green"
+                          : "bg-primary/10 text-primary"
+                      }`}
+                    >
+                      {item.access}
+                    </span>
                   </div>
                   <h3 className="mt-5 text-h3-lg font-semibold text-ink">
                     {item.title}

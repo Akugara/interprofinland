@@ -109,9 +109,17 @@ export default function ProgramsPage() {
               The Qualifications Recognition in Finland Handbook
             </h2>
             <p className="text-body-lg text-gray-600">
-              Our practical, step-by-step handbook for getting your
-              qualifications recognized in Finland — free for every
-              international professional, member or not.
+              Turn your previous qualifications into career opportunities in
+              Finland! Finland&apos;s qualification recognition process can
+              be overwhelming, but international professionals in Finland
+              don&apos;t have to do it alone. InterProFinland&apos;s
+              Qualifications Recognition in Finland Handbook is an essential
+              guide to understanding the system, requirements, and
+              step-by-step processes for getting previous qualifications
+              recognized in Finland — free for every international
+              professional, member or not. Don&apos;t let bureaucracy slow
+              you down — get the knowledge you need to fast-track your
+              career as an international professional in Finland!
             </p>
             <ul className="w-full max-w-xl space-y-3 text-left">
               {handbookHighlights.map((item) => (

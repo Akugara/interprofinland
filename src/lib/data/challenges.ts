@@ -81,11 +81,13 @@ export const howWeHelp = [
     title: "Access to information and process mastery",
     description:
       "Supporting professionals in finding the necessary information for foreign degree recognition, understanding official requirements, and confidently managing the recognition and application processes.",
+    access: "Free for everyone",
   },
   {
     title: "Focused peer support and career guidance",
     description:
       "Providing targeted networking, peer mentorship, and support to help professionals build careers that match their expertise in Finland.",
+    access: "Registered members",
   },
 ];
 
