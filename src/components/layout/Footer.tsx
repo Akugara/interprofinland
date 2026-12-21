@@ -122,6 +122,17 @@ export function Footer() {
             <CookieSettingsButton className="focus-ring hover:text-secondary" />
           </div>
         </div>
+        <p className="container-page pb-6 text-center text-xs text-white/40">
+          Designed and developed by{" "}
+          <a
+            href="https://abstrakti.eu"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="focus-ring font-medium text-white/60 hover:text-secondary"
+          >
+            Abstrakti.eu
+          </a>
+        </p>
       </div>
     </footer>
   );
