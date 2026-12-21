@@ -76,7 +76,7 @@ export default function AboutPage() {
             <p className="mt-5 text-left text-body-lg text-gray-600">
               InterProFinland is for all international professionals living
               in Finland, especially those whose professions are regulated
-              in Finland. The professionals we support aim to:
+              in Finland. The professionals aim to:
             </p>
             <ol className="mt-4 list-decimal space-y-1 pl-5 text-left text-body-lg text-gray-600">
               <li>access information and get support about the recognition of their foreign degrees,</li>
@@ -285,6 +285,7 @@ export default function AboutPage() {
           <SectionHeading
             eyebrow="Our Approach"
             title="How InterProFinland Helps"
+            description="To address these challenges, we focus on two main priorities:"
           />
           <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2">
             {howWeHelp.map((item, i) => (
