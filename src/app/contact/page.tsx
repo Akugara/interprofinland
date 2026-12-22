@@ -56,18 +56,6 @@ export default function ContactPage() {
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
-                  <Mail className="mt-0.5 h-5 w-5 shrink-0 text-secondary" />
-                  <div>
-                    <p className="font-semibold text-ink">Degree Recognition</p>
-                    <a
-                      href={`mailto:${CONTACT.degreeEmail}`}
-                      className="focus-ring text-body text-gray-600 hover:text-secondary"
-                    >
-                      {CONTACT.degreeEmail}
-                    </a>
-                  </div>
-                </li>
-                <li className="flex items-start gap-3">
                   <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-secondary" />
                   <div>
                     <p className="font-semibold text-ink">Posting / Mail Address</p>
@@ -77,6 +65,7 @@ export default function ContactPage() {
                           {line}
                         </span>
                       ))}
+                      <span className="block">Y-tunnus: {CONTACT.businessId}</span>
                     </address>
                   </div>
                 </li>

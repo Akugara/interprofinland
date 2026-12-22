@@ -311,6 +311,9 @@ export default function AboutPage() {
                   <p className="mt-3 text-body-lg text-gray-600">
                     {item.description}
                   </p>
+                  <p className="mt-4 text-sm text-gray-500">
+                    {item.services.join(", ")}
+                  </p>
                 </Card>
               </RevealOnScroll>
             ))}

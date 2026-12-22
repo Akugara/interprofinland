@@ -3,10 +3,11 @@ import { ArrowRight } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 import { TeamAvatar } from "@/components/ui/TeamAvatar";
-import { founder, team } from "@/lib/data/team";
+import { LinkedinIcon } from "@/components/icons/SocialIcons";
+import { founder, team, chapterCoordinators } from "@/lib/data/team";
 
 export function TeamPreview() {
-  const people = [founder, ...team];
+  const people = [founder, ...team, ...chapterCoordinators];
   return (
     <section className="section-y bg-gray-50">
       <div className="container-page">
@@ -22,6 +23,17 @@ export function TeamPreview() {
                 <TeamAvatar member={person} className="h-28 w-28" sizes="112px" />
                 <p className="mt-3 text-sm font-semibold text-ink">{person.name}</p>
                 <p className="text-xs text-gray-600">{person.role}</p>
+                {person.linkedin && (
+                  <a
+                    href={person.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${person.name} on LinkedIn`}
+                    className="focus-ring mt-2 flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-primary transition-colors hover:bg-primary hover:text-white"
+                  >
+                    <LinkedinIcon className="h-4 w-4" />
+                  </a>
+                )}
               </RevealOnScroll>
             </li>
           ))}

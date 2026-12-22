@@ -1,5 +1,3 @@
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 import { Card } from "@/components/ui/Card";
@@ -36,12 +34,6 @@ export function ProgramsOverview() {
                       </li>
                     ))}
                   </ul>
-                  <Link
-                    href="/programs"
-                    className="focus-ring mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-secondary hover:text-primary"
-                  >
-                    Learn More <ArrowRight className="h-4 w-4" />
-                  </Link>
                 </Card>
               </RevealOnScroll>
             );

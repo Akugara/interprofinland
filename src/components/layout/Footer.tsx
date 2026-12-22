@@ -109,8 +109,8 @@ export function Footer() {
       <div className="border-t border-white/10">
         <div className="container-page flex flex-col items-center justify-between gap-3 py-6 text-xs text-white/60 sm:flex-row">
           <p>
-            &copy; {new Date().getFullYear()} {SITE.fullName} (Y-tunnus{" "}
-            {CONTACT.businessId}). All rights reserved.
+            &copy; {new Date().getFullYear()} {SITE.fullName}. All rights
+            reserved.
           </p>
           <div className="flex items-center gap-5">
             <Link href="/privacy-policy" className="focus-ring hover:text-secondary">

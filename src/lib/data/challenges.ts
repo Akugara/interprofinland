@@ -82,20 +82,37 @@ export const howWeHelp = [
     description:
       "Supporting professionals in finding the necessary information for foreign degree recognition, understanding official requirements, and confidently managing the recognition and application processes.",
     access: "Free for everyone",
+    services: [
+      "Access to information",
+      "Process mastery",
+      "Online Networking Community",
+      "Connect & Thrive: Your Hyvä Polku in Finland",
+      "Qualifications Recognition Webinars",
+    ],
   },
   {
     title: "Focused peer support and career guidance",
     description:
       "Providing targeted networking, peer mentorship, and support to help professionals build careers that match their expertise in Finland.",
     access: "Registered members",
+    services: [
+      "Peer knowledge-sharing",
+      "Real-time peer connection",
+      "Resource Library",
+      "Degree Amplify Mentorship",
+      "Practical recognition support",
+      "Community peer-story live sessions",
+      "Purpose-Driven Career Building",
+      "Professional directory",
+    ],
   },
 ];
 
 export const whatWeDoNotDo = [
   {
-    title: "No job placements or recruitment",
+    title: "Not a recruitment firm",
     description:
-      "We are not a recruitment agency and do not guarantee or provide jobs. Instead, we equip you with the network, visibility, and local insights to pursue opportunities matching your expertise.",
+      "Our focus is equipping you with the network, visibility, and local insights to pursue opportunities matching your expertise — think career enablement, not recruitment or job placement.",
   },
   {
     title: "No official credential decisions",

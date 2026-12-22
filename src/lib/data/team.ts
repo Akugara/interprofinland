@@ -25,6 +25,7 @@ export const team: TeamMember[] = [
     name: "Henriika Ilkko",
     role: "Board Secretary",
     photo: "/images/team/henriika-ilkko.jpg",
+    linkedin: "https://www.linkedin.com/in/henriika-i-272b301",
   },
   {
     name: "Temitope Popoola",

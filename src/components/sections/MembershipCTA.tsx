@@ -36,13 +36,16 @@ export function MembershipCTA() {
               </li>
             ))}
           </ul>
-          <div className="mt-10">
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
             <Button
               href={EXTERNAL_LINKS.membershipApplication}
               external
               size="lg"
             >
               Apply for Membership
+            </Button>
+            <Button href="/get-involved#membership-benefits" variant="outline" size="lg">
+              Explore the membership benefits
             </Button>
           </div>
         </RevealOnScroll>

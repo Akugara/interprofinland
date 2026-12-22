@@ -69,7 +69,6 @@ export const EXTERNAL_LINKS = {
 
 export const CONTACT = {
   email: "info@interprofinland.fi",
-  degreeEmail: "degree.amplify@interprofinland.fi",
   // Postal address only — there is no public phone number or visiting office.
   mailAddress: [
     "C/O: International Professionals Finland ry",

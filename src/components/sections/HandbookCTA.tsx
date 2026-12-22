@@ -12,7 +12,7 @@ export function HandbookCTA() {
           </div>
           <div className="flex-1">
             <h2 className="text-h3-lg font-semibold text-ink">
-              Free: The Qualifications Recognition in Finland Handbook
+              The Qualifications Recognition in Finland Handbook
             </h2>
             <p className="mt-1 text-body text-gray-600">
               Our step-by-step guide to getting your qualifications
